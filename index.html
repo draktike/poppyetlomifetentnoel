@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poppy et Lomi fêtent Noël</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 74'%3E%3Crect x='27' y='54' width='6' height='16' rx='1.5' fill='%23C89456'/%3E%3Cpath d='M4,34 Q10,29.55 17.5,34 Q23.5,29.55 30,34 Q36.5,29.55 42.5,34 Q49,29.55 56,34 L56,54 L4,54 Z' fill='%231F6B63' stroke='%230B1712' stroke-width='0.8'/%3E%3Cpath d='M4,20 Q9,15.1 14,20 Q19,15.1 24,20 Q29,15.1 34,20 Q39,15.1 44,20 Q49,15.1 56,20 L56,38 L4,38 Z' fill='%231F6B63' stroke='%230B1712' stroke-width='0.8'/%3E%3Cpath d='M17,8 Q22,3.2 26,8 Q30,3.2 34,8 Q38,3.2 43,8 L43,24 L17,24 Z' fill='%231F6B63' stroke='%230B1712' stroke-width='0.8'/%3E%3Cpath d='M30,0 L31.4,4 L35.8,4 L32.4,6.7 L33.8,10.8 L30,8.3 L26.2,10.8 L27.6,6.7 L24.2,4 L28.6,4 Z' fill='%23F0C874'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,500&family=Caveat:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-night:#12241E;
+    --bg-panel:#1D362D;
+    --bg-panel-light:#24412F;
+    --gold:#D9A441;
+    --gold-light:#F0C874;
+    --ivory:#F3EEDD;
+    --berry:#A93A4A;
+    --berry-light:#C65565;
+    --frost:#8FB6AC;
+    --ink:#0B1712;
+    --tree-dark:#1F6B63;
+    --tree-light:#A9D8D3;
+    --tree-coral:#E8685C;
+    --tree-trunk:#C89456;
+    --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    --radius: 14px;
+    --font-display: 'Fraunces', serif;
+    --font-hand: 'Caveat', cursive;
+    --font-body: 'Work Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(217,164,65,0.10), transparent 45%),
+      radial-gradient(ellipse at 90% 0%, rgba(143,182,172,0.08), transparent 40%),
+      var(--bg-night);
+    color:var(--ivory);
+    font-family:var(--font-body);
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+  }
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* subtle snow */
+  .snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+  .snow span{
+    position:absolute;top:-5%;
+    width:5px;height:5px;border-radius:50%;
+    background:rgba(243,238,221,0.35);
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    to{ transform: translateY(110vh) translateX(10px); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .snow{display:none;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body.test-mode #app{padding-top:70px;}
+  #app{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:40px 24px 80px;}
+
+  /* garland */
+  .garland{
+    max-width:1000px;margin:0 auto;padding:10px 24px 0;
+    display:flex;justify-content:center;
+  }
+  .garland svg{width:100%;max-height:110px;height:auto;display:block;}
+
+  header.site-head{
+    text-align:center;margin:18px 0 42px;
+  }
+  header.site-head .eyebrow{
+    font-family:var(--font-hand);
+    color:var(--gold-light);
+    font-size:1.4rem;
+    display:block;
+    margin-bottom:2px;
+  }
+  header.site-head h1{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(2rem, 5vw, 3.2rem);
+    margin:0;
+    letter-spacing:0.01em;
+  }
+  header.site-head .sub{
+    font-size:0.95rem;color:var(--frost);margin-top:10px;letter-spacing:0.04em;
+  }
+
+  /* DOORS GRID */
+  .doors{
+    display:grid;
+    grid-template-columns:repeat(6, 1fr);
+    gap:16px 14px;
+  }
+  @media (max-width:720px){ .doors{grid-template-columns:repeat(4, 1fr);} }
+  @media (max-width:460px){ .doors{grid-template-columns:repeat(3, 1fr);} }
+
+  .door{
+    position:relative;
+    aspect-ratio:1/1.05;
+    background:linear-gradient(160deg, var(--bg-panel-light), var(--bg-panel));
+    border:1px solid rgba(243,238,221,0.08);
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    transform:translateY(0) rotate(var(--r,0deg));
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    box-shadow:0 4px 10px rgba(0,0,0,0.25);
+  }
+  .door:nth-child(6n+1){--r:-1.2deg;}
+  .door:nth-child(6n+2){--r:0.8deg;}
+  .door:nth-child(6n+3){--r:-0.5deg;}
+  .door:nth-child(6n+4){--r:1.1deg;}
+  .door:nth-child(6n+5){--r:-0.9deg;}
+  .door:nth-child(6n+6){--r:0.4deg;}
+  .door:hover, .door:focus-visible{
+    transform:translateY(-4px) rotate(0deg) scale(1.03);
+    box-shadow:var(--shadow);
+    border-color:rgba(217,164,65,0.5);
+    outline:none;
+  }
+  .door .seal{
+    width:44%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--berry-light), var(--berry) 70%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-weight:600;
+    font-size:clamp(1rem, 2.4vw, 1.5rem);
+    color:var(--ivory);
+    box-shadow:inset 0 -3px 6px rgba(0,0,0,0.25), 0 3px 8px rgba(0,0,0,0.3);
+  }
+  .door.day24 .seal{
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);
+    color:var(--ink);
+  }
+  .door .star{
+    position:absolute;top:6px;right:8px;font-size:0.75rem;color:var(--gold-light);
+    opacity:0;transition:opacity .2s;
+  }
+  .door.opened .star{opacity:1;}
+  .door.opened{border-color:rgba(143,182,172,0.35);}
+
+  .door.locked{cursor:pointer;}
+  .door.locked .seal{filter:grayscale(0.6) brightness(0.55);}
+  .door.locked:hover, .door.locked:focus-visible{
+    transform:translateY(0) rotate(var(--r,0deg));
+    box-shadow:0 4px 10px rgba(0,0,0,0.25);
+    border-color:rgba(243,238,221,0.08);
+  }
+  .door .padlock{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:1.1rem;background:rgba(11,23,18,0.55);border-radius:10px;
+    opacity:0;transition:opacity .2s;
+  }
+  .door.locked .padlock{opacity:1;}
+
+  .progress{
+    text-align:center;margin-top:22px;color:var(--frost);font-size:0.85rem;letter-spacing:0.05em;
+  }
+  .lock-msg{
+    text-align:center;min-height:1.4em;margin-top:10px;
+    font-family:var(--font-hand);font-size:1.15rem;color:var(--gold-light);
+  }
+
+  /* TREES */
+  .treeline{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:4px;margin-top:46px;padding:0 4px 6px;
+    opacity:0.9;
+  }
+  .treeline svg{flex-shrink:1;}
+  .tree-corner{
+    position:absolute;top:-10px;right:-6px;width:34px;height:auto;opacity:0.85;
+    pointer-events:none;
+  }
+
+  /* DAY PAGE */
+  .back-link{
+    display:inline-flex;align-items:center;gap:6px;
+    color:var(--frost);text-decoration:none;font-size:0.9rem;
+    background:none;border:none;cursor:pointer;padding:6px 0;margin-bottom:18px;
+  }
+  .back-link:hover{color:var(--gold-light);}
+
+  .day-head{
+    display:flex;align-items:center;gap:18px;margin-bottom:8px;
+    position:relative;
+  }
+  .day-num{
+    font-family:var(--font-display);font-weight:600;font-size:2.6rem;
+    width:74px;height:74px;border-radius:50%;flex-shrink:0;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%, var(--berry-light), var(--berry) 70%);
+  }
+  .day-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,4vw,2.1rem);margin:0;}
+  .day-head .date-tag{display:block;font-family:var(--font-hand);color:var(--gold-light);font-size:1.2rem;}
+
+  .panel{
+    background:var(--bg-panel);
+    border:1px solid rgba(243,238,221,0.08);
+    border-radius:var(--radius);
+    padding:26px 26px;
+    margin:22px 0;
+  }
+  .panel h3{
+    font-family:var(--font-display);font-weight:600;font-size:1.15rem;
+    margin:0 0 12px;color:var(--gold-light);
+    display:flex;align-items:center;gap:8px;
+  }
+  .panel p{line-height:1.65;margin:0;color:var(--ivory);opacity:0.92;}
+  .placeholder{color:var(--frost);font-style:italic;}
+  .panel-img{
+    display:block;max-width:100%;height:auto;
+    border-radius:10px;margin-top:14px;
+    border:1px solid rgba(243,238,221,0.12);
+  }
+
+  details.explanation summary{
+    cursor:pointer;font-family:var(--font-display);font-weight:600;color:var(--gold-light);
+    list-style:none;display:flex;align-items:center;gap:8px;
+  }
+  details.explanation summary::-webkit-details-marker{display:none;}
+  details.explanation summary::before{content:'✎';}
+  details.explanation[open] summary::before{content:'✒';}
+  details.explanation p{margin-top:12px;}
+
+  .note-panel{
+    background:linear-gradient(160deg, var(--bg-panel-light), var(--bg-panel));
+    border:1px dashed rgba(217,164,65,0.35);
+  }
+  .note-panel p{
+    font-family:var(--font-body);font-size:1rem;line-height:1.65;color:var(--ivory);
+  }
+
+  .nav-buttons{display:flex;justify-content:space-between;margin-top:28px;gap:12px;}
+  .nav-buttons button{
+    background:var(--bg-panel-light);color:var(--ivory);
+    border:1px solid rgba(243,238,221,0.12);border-radius:999px;
+    padding:10px 20px;cursor:pointer;font-size:0.9rem;
+    transition:background .2s, border-color .2s;
+  }
+  .nav-buttons button:hover{background:var(--berry);border-color:var(--berry);}
+  .nav-buttons button:disabled{opacity:0.35;cursor:default;}
+  .nav-buttons button:disabled:hover{background:var(--bg-panel-light);border-color:rgba(243,238,221,0.12);}
+
+  /* DAY 24 PAGE */
+  .day24-head{text-align:center;margin-bottom:8px;}
+  .day24-head .day-num{
+    margin:0 auto 14px;width:90px;height:90px;font-size:3rem;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--gold) 70%);color:var(--ink);
+  }
+  .day24-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,5vw,2.6rem);margin:0;}
+  .day24-head .sub{font-family:var(--font-hand);color:var(--frost);font-size:1.3rem;}
+
+  .answers-grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:12px;margin-top:18px;
+  }
+  .answer-field{
+    background:var(--bg-panel-light);border:1px solid rgba(243,238,221,0.1);
+    border-radius:10px;padding:12px 14px;
+    transition:border-color .25s, background .25s;
+  }
+  /* mot juste : le cadre s'éclaire et une coche apparaît à côté de « Jour N » */
+  .answer-field .valid-mark{
+    display:inline-block;margin-left:6px;color:var(--tree-light);font-size:0.95rem;
+    opacity:0;transform:scale(.6);transition:opacity .25s, transform .25s;
+  }
+  .answer-field.valid{
+    border-color:rgba(169,216,211,0.7);
+    background:linear-gradient(160deg, rgba(169,216,211,0.16), var(--bg-panel-light));
+  }
+  .answer-field.valid .valid-mark{opacity:1;transform:scale(1);}
+  .answer-field.valid textarea{color:var(--tree-light);}
+  .answer-field label{
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:0.78rem;letter-spacing:0.04em;color:var(--gold-light);margin-bottom:6px;
+    text-transform:uppercase;
+  }
+  .answer-field .saved-tag{
+    font-size:0.7rem;color:var(--frost);opacity:0;transition:opacity .3s;
+  }
+  .answer-field .saved-tag.show{opacity:1;}
+  .answer-field textarea{
+    width:100%;resize:none;background:transparent;border:none;
+    color:var(--ivory);font-family:var(--font-body);font-size:0.92rem;
+    line-height:1.4;min-height:44px;outline:none;
+  }
+  .answer-field textarea::placeholder{color:rgba(243,238,221,0.35);}
+
+  /* GIFT */
+  .gift-zone{
+    margin-top:44px;text-align:center;
+  }
+  .gift-zone h3{
+    font-family:var(--font-display);font-weight:600;color:var(--gold-light);font-size:1.3rem;margin-bottom:18px;
+  }
+  .gift-box{
+    width:150px;height:120px;margin:0 auto;cursor:pointer;position:relative;
+    transition:transform .2s;
+  }
+  .gift-box:hover{transform:scale(1.04);}
+  /* cadeau tant que les 23 mots ne sont pas tous justes */
+  .gift-box.locked{cursor:not-allowed;filter:grayscale(.7) brightness(.6);}
+  .gift-box.locked:hover{transform:none;}
+  .gift-hint{
+    margin:14px 0 0;min-height:1.4em;
+    font-family:var(--font-hand);font-size:1.2rem;color:var(--frost);
+  }
+  .gift-reveal{
+    margin-top:26px;
+    background:linear-gradient(160deg, var(--bg-panel-light), var(--bg-panel));
+    border:1px solid rgba(217,164,65,0.4);
+    border-radius:var(--radius);
+    padding:30px;
+    max-width:640px;margin-left:auto;margin-right:auto;
+    display:none;
+  }
+  .gift-reveal.show{display:block;animation:reveal .5s ease;}
+  @keyframes reveal{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  .gift-reveal p{font-family:var(--font-hand);font-size:1.5rem;line-height:1.5;color:var(--ivory);}
+  .gift-reveal .img-slot{
+    width:100%;aspect-ratio:16/9;border-radius:10px;margin-bottom:16px;
+    background:repeating-linear-gradient(45deg, rgba(243,238,221,0.05), rgba(243,238,221,0.05) 10px, transparent 10px, transparent 20px);
+    display:flex;align-items:center;justify-content:center;color:var(--frost);font-size:0.85rem;
+    border:1px dashed rgba(243,238,221,0.25);
+  }
+
+  /* photo du cadeau : affichée en entier, quel que soit son format */
+  .gift-reveal .gift-photo{
+    display:block;width:auto;height:auto;aspect-ratio:auto;
+    max-width:100%;max-height:85vh;margin:0 auto 16px;
+    object-fit:contain;border:1px solid rgba(217,164,65,0.4);
+  }
+
+  footer{text-align:center;margin-top:60px;color:rgba(243,238,221,0.3);font-size:0.78rem;}
+
+  .test-banner{
+    position:fixed;top:0;left:0;right:0;z-index:10;
+    background:var(--berry);color:var(--ivory);
+    text-align:center;font-size:0.82rem;padding:7px 10px;
+    letter-spacing:0.02em;
+  }
+  .test-banner button{
+    background:none;border:1px solid rgba(243,238,221,0.5);color:inherit;
+    border-radius:999px;padding:2px 10px;margin-left:10px;cursor:pointer;font-size:0.75rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="snow" id="snow"></div>
+
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   CONFIGURATION — modifie ici le contenu de chaque jour.
+
+   Chaque jour est un bloc entre { et } juste en dessous.
+   Tu peux changer le texte entre guillemets sans toucher au reste.
+   N'oublie pas la virgule "," à la fin de chaque bloc (sauf le dernier).
+   ========================================================= */
+const DAYS = [
+  { // ---- JOUR 1 ----
+    number: 1,
+    gameType: "Mots mêlés",
+    prompt: "On commence ce calendrier de l'avent par un petit jeu tout simple : <strong>une grille de mots mêlés</strong>. Tu as la même grille dans ton carnet (c'est quand même plus simple pour barrer les mots).<br>La seule différence c'est qu'ici, tu as la liste des mots à retrouver !",
+    promptImage: "images/01 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Les mots",
+    explanation: "Les mots peuvent être disposés en tout sens : horizontal, vertical, en diagonale, à l'endroit et même à l'envers.<br>Voici la liste des mots à trouver dans cette grille, il y en a 39 :<br>Zucchini, Rennes, Lille, <br>Belgique, Lyon, Nantes, <br>Plume, Carte, Jeu, <br>Pauline, Loïc, Poppy, <br>Lomi, TGVINOUI, Sncf, <br>Liberté, Paris, Pantin, <br>Cinéma, Calendrier, Cadeau, <br>Livres, Bibliothèque, Séries, <br>Films, Minecraft, Voyages, <br>Monuments, Châteaux, Voiture, <br>Gâteaux, Lecture, Detroit, <br>Sims, Ordinateur, Traîtres, <br>Chef, Gaufre, Hydratation.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Le mot-code du jour est à trouver dans la grille, c'est le 40e mot !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Que serait un calendrier de l'avent sans cadeau quotidien ? <br>Aujourd'hui, ce sont les paquets n°<strong>83</strong> et <strong>57</strong> que tu peux ouvrir !",
+
+    showSolutionHier: false, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution d'hier",
+    solutionHierText: "Ajoute ici la solution du jeu d'hier.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 2 ----
+    number: 2,
+    gameType: "Labyrinthe",
+    prompt: "Aujourd'hui, un classique du genre : le <strong>labyrinthe</strong>.<br>Celui de ton carnet te permet de tracer le trait, mais tu as dû remarquer qu'il manquait les portes d'entrée et de sortie.<br>Tu dois aussi te demander ce que va être le mot-code du jour ? Je te l'explique juste après !",
+    promptImage: "images/02 - jeu.jpg", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Le code du jour",
+    explanation: "Ton tracé va passer par les petits cœurs disséminés dans ce labyrinthe.<br>Le mot-code du jour est donc tout simple : c'est le nombre de cœurs traversés par ton trait !",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Ton tracé va passer par les petits cœurs disséminés dans ce labyrinthe.<br>Le mot-code du jour est donc tout simple : c'est le nombre de cœurs traversés par ton trait !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Aujourd'hui, un seul cadeau qui, je l'espère, trouvera une place de choix dans ton appartement : le n°<strong>96</strong> !",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Il s'était bien caché, et pourtant, positionné en vertical, dans la 19e et dernière colonne, se trouvait le mot <strong>Musées</strong>.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 3 ----
+    number: 3,
+    gameType: "Mots croisés",
+    prompt: "Aujourd'hui : mots croisés. Ci-après, la grille, c'est la même que celle de ton carnet bien sûr, mais une couleur est apparue ! Et comme je suis sympa, je te mets ici aussi les définitions pour remplir la grille.",
+    promptImage: "images/03 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Les définitions",
+    explanation: "1. 1er week-end de septembre <br>2. Avent <br>3. Bestie <br>4. 2nd permis <br>5. Bébé <br>6. Soutien essentiel <br>7. Acquisition probable <br>8. Meilleur fournisseur de pull <br>9. Sister <br>10. 51 <br>11. Plus grand gagnant ever <br>12. Petite chose trop mignonne <br>13. Une table <br>14. Peluche",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Les lettres sont dans le désordre, mais chaque lettre contenue dans une case en surbrillance jaune va te donner un mot, c'est le mot-code du jour !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Aujourd'hui, on continue la valse magique des cadeaux avec les numéros <strong>44</strong> et <strong>100</strong> !",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Le labyrinthe passait par <strong>quatre</strong> petits cœurs.<br>Voici le tracé, réalisé à la main par mes soins !",
+    solutionHierImage: "images/03 - solution.jpg" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 4 ----
+    number: 4,
+    gameType: "Sudoku",
+    prompt: "Une grille de 9*9, bien sûr qu'aujourd'hui le jeu, c'est un sudoku ! Pas de règles ultra dures ou de pièges, juste un sudoku. ",
+    promptImage: "images/04 - jeu.jpg", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "Ajoute ici l'explication ou la solution du jour 4.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Le mot-code du jour est bien évidemment le chiffre en surbrillance dans la grille. ",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Oh waw !! Jour 4 et déjà l'ouverture du paquet <strong>68</strong> ! C'est fou !",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Ci-joint l'image te montrant la solution des mots croisés. Comme les lettres à trouver étaient C A L O L E S, le seul mot de 7 lettres possible était alors <strong>LOCALES</strong>.",
+    solutionHierImage: "images/04 - solution.jpg" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 5 ----
+    number: 5,
+    gameType: "4 images 1 mot",
+    prompt: "Aujourd'hui, un jeu classique et assez basique, j'ai nommé le 4 images 1 mot. <br>Dans ton carnet, tu as 2 images 1 mot - si tu as trouvé avec si peu d'indices, bravo ! <br>Mais, si tu hésites encore, voici les 4 images correspondant au mot du jour.",
+    promptImage: "images/05 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "Ajoute ici l'explication ou la solution du jour 5.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "On cherche sans grande surprise le mot défini par les 4 images.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Aujourd'hui, tu peux ouvrir les paquets n°<strong>73</strong> et <strong>91</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Voici la grille du sudoku complétée. <br>Le chiffre à trouver était donc 2 (à écrire 'de').",
+    solutionHierImage: "images/05 - solution.jpg" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 6 ----
+    number: 6,
+    gameType: "Minecraft",
+    prompt: "Tu auras forcément reconnu les petits cubes ! Et oui, il va falloir que tu réinstalles ton ancien nouveau jeu préféré. J'ai, bien évidemment, nommé <strong>Minecraft</strong>. Comme c'est de nouveau l'hiver, je me suis dit que c'était le bon moment pour relancer le serveur ! <br>Et justement, je crois qu'il a neigé sur le monde de Poppy et Lomi et que quelque chose a disparu ? <br>Tu veux bien te connecter sur : ... pour aller résoudre cette enquête ?",
+    promptImage: "", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "Ajoute ici l'explication ou la solution du jour 6.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Tu trouveras sur le serveur toutes les infos pour trouver le mot-code du jour. <br>La solution, au cas où, te sera donnée le 10 décembre !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Le serveur est accessible à compter d'aujourd'hui ! Hihihihi, en voilà un beau cadeau !",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Un bas (le collant), en bas (la flèche), la chauve-souris (bat en anglais) et enfin parler tout bas étaient les indices. <br>Les 4 images t'emmenaient alors vers le mot à trouver qui était <strong>bas</strong>.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 7 ----
+    number: 7,
+    gameType: "Lettres en folie !",
+    prompt: "J'ai voulu décorer mon sapin de Noël avec de la nouvelle déco lettrée, mais maladroit comme je suis, toute la déco s'est mélangée... <br>Je te remets l'image, c'est la même que dans ton carnet.",
+    promptImage: "images/07 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Toutes les lettres apparaissent plusieurs fois. Les lettres n'apparaissant qu'une fois forment un mot, le mot-code du jour ! Bonne recherche !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Après le cadeau un peu virtuel d'hier, on reprend l'ouverture des cadeaux aujourd'hui avec les paquets <strong>61</strong> et <strong>88</strong>.",
+
+    showSolutionHier: false, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Si tu as retrouvé ... et résolu l'énigme sur le serveur, le mot du jour t'a été donné. Si tu n'est pas encore arrivée au bout de l'énigme, je pense que ça ne saurait tarder. Comme je suis bon et magnanime, tu auras de toute façon la solution demain.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 8 ----
+    number: 8,
+    gameType: "Grilles superposées",
+    prompt: "En voyant cette suite de lettres assez brute dans le carnet, tu as probablement dû te demander ce que tu allais devoir en faire ? <br>Et bien, c'est très simple : grâce à la grille ci-après, tu vas pouvoir barrer toutes les lettres qui sont sous des cases colorées.",
+    promptImage: "images/08 - jeu.jpg", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "Ajoute ici l'explication ou la solution du jour 8.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Une fois les lettres barrées, avec les lettres restantes tu pourras former une phrase te permettant de trouver le mot-code du jour !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Aujourd'hui, une petite découverte qui je l'espère te plaira, j'ai nommé le paquet <strong>52</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Ci-après la révélation en image : il fallait trouver les lettres B, R, A, V et O - formant bien sûr le mot <strong>Bravo</strong>.",
+    solutionHierImage: "images/08 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 9 ----
+    number: 9,
+    gameType: "Rébus",
+    prompt: "J'ai toujours été mauvais aux rébus, et ça n'a pas loupé, là j'ai carrément fait une omission : j'ai oublié la 2nde phrase dans ton carnet... <br>Ci-après, le rébus en entier !",
+    promptImage: "images/09 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "Ajoute ici l'explication ou la solution du jour 9.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "L'énigme proposée sous forme de rébus te donnera le mot-code du jour !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Pas de rébus ici, juste deux paquets à ouvrir : les <strong>99</strong> et <strong>37</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Le jeu n'était pas très compliqué, je te l'accorde, et en même temps, il faut bien se reposer un peu des fois ! <br>Bref, il fallait retrouver les lettres suivantes (je te mets la grille bien sûr) pour former la phrase : <strong>Le mot-code du jour est Fabuleux</strong>.",
+    solutionHierImage: "images/09 - solution.jpg" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 10 ----
+    number: 10,
+    gameType: "Paquet n°66",
+    prompt: "J'ai caché l'énigme et le jeu du jour dans le paquet <strong>66</strong>, ouvre-le vite !",
+    promptImage: "", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Et oui, au verso de chaque pièce, se trouve une lettre !",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Je ne te fais pas l'affront de t'expliquer le jeu quand même, ce serait malvenu.",
+    noteImage: "",
+
+    showGift: false, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Ces magnifiques pièces sont le fabuleux cadeau du jour ! J'espère que tu es contente !",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Es-tu venue à bout du rébus ? Je pense que oui. <br>Néanmoins, voici la solution complète : <br><strong>Je suis un artiste de rue. <br>Dans le monde entier je pose des mosaïques rapportant des points lorsqu'on les prend en photo.</strong><br>Et donc, on cherchait <strong>Invader</strong> !",
+    solutionHierImage: "", // colle ici une adresse d'image (ou laisse vide)
+
+    // Case supplémentaire tout en haut de la page (solution d'un jour plus ancien)
+    showExtraSolution: true, // false pour masquer complètement ce bloc
+    extraSolutionTitle: "Solution du 6e jour",
+    extraSolutionText: "Comme promis, voici la solution de l'énigme du serveur Minecraft : .",
+    extraSolutionImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 11 ----
+    number: 11,
+    gameType: "Les lettres cachées par des symboles",
+    prompt: "Tu as dû repérer que les symboles de ce jeu se répétaient beaucoup... <br>En effet, chaque symbole correspond à quatre lettres. <br>Je te remets ici la suite de symboles - ce sont les mêmes que dans ton carnet.",
+    promptImage: "images/11 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Voici le tableau de correspondance entre les symboles et les lettres. Bon courage !",
+    explanationImage: "images/11 - explication.png",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Une fois que tu auras décodé le message, sa solution est le mot-code du jour.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Maintenant que tu as, je l'espère, exposé fièrement ton puzzle, on peut continuer avec les autres paquets ! Aujourd'hui, les heureux gagnants sont les numéros <strong>75</strong> et <strong>94</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Une fois les pièces du puzzle remises à leur place, le mot qu'il fallait découvrir était ... ''<strong>Découvrir</strong>''.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 12 ----
+    number: 12,
+    gameType: "Logigramme",
+    prompt: "Un peu de logique est demandée par ici pour résoudre ce logigramme. <br>La grille ci-après est la même que dans le carnet. <br><br>Pour poser un peu de contexte, nous sommes à Lille, nous organisons une soirée jeu de société et nous demandons aux copains d'apporter une boisson et un jeu. Comme ils ont tous une vie bien remplie et qu'ils se sont concertés, ils arrivent à des horaires différents, avec des boissons et des jeux différents...",
+    promptImage: "images/12 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Les indices - il paraît que c'est plus facile pour résoudre le jeu",
+    explanation: "1. Anne est arrivée après celui qui a apporté les cartes. <br>2. Julien est arrivé juste après Anne. <br>3. La personne qui boit de la bière a apporté le Trivial Poursuit. <br>4. La personne qui a apporté les échecs boit du coca. <br>5. La personne qui boit de l'eau est arrivée à 19h. <br>6. La personne qui a apporté les échecs est arrivée avant celui qui boit de la bière. <br>7. Julien est arrivé avant Mike.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Le mot-code est le jeu apporté par Anne.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Et si nous aussi on apportait une boisson à une soirée entre copains ? Peut-être que c'est ce que contient le paquet <strong>41</strong>, va savoir ?",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Après décodage, on tombait sur la phrase suivante : <br>''<strong>Je suis le pronom indéfini de la troisième personne du singulier</strong>''. <br>Et donc, le pronom étant ''<strong>on</strong>'', c'était le mot-code du jour.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 13 ----
+    number: 13,
+    gameType: "Grille de mots cachés",
+    prompt: "Une grille, des mots, la règle est simple : il faut les mettre dedans et retrouver le mot en vertical. <br>Je remets, comme d'habitude, la même grille que dans ton carnet et cette fois-ci, j'ai mis une petite couleur mais tu avais déjà deviné la place du mot en vertical (en même temps c'est pas dur)...",
+    promptImage: "images/13 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Les mots",
+    explanation: "Voici la liste des mots à intégrer dans la grille. <br><br>Montjoie, Léa, Strasbourg, <br>Timbres, Lego, Caillou, <br>Marche, Newyork, Petit, <br>Seul, Zucchini.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Comme convenu, le mot en vertical est le mot-code du jour.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Allez, soyons fous, deux paquets sont à ouvrir aujourd'hui : les <strong>79</strong> et <strong>56</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Ci-après, le logigramme complété. <br>Et donc, Anne ayant apporté un jeu de <strong>dés</strong>, c'était le mot-code du jour (à écrire ''des'') !",
+    solutionHierImage: "images/13 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 14 ----
+    number: 14,
+    gameType: "Le chiffre de César",
+    prompt: "Petit texte codé pour aujourd'hui et petite innovation : l'alphabet est le même que le nôtre mais il va te falloir un petit accessoire pour décrypter tout ça.",
+    promptImage: "", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Le cadeau du jour te donnera toutes les infos !",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Le mot-code est la solution de cette petite énigme.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Si tu ouvres le paquet <strong>63</strong> tu trouveras de quoi décrypter ce message (et un petit cadeau bien sûr). <br>Psssssst : au fait, en français, la 1ère lettre du texte c'est un G, donc c'est 8 le chiffre que tu cherches pour décrypter tout ça",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Voici la grille complétée. Et le mot cherché était ''<strong>spécialités</strong>''.",
+    solutionHierImage: "images/14 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 15 ----
+    number: 15,
+    gameType: "Les lettres tombées",
+    prompt: "Oups j'ai trébuché de nouveau et des lettres sont tombées dans un carré de 6*6. <br>Dans le carnet en plus, les couleurs sont parties aussi... Ce sera beaucoup plus facile avec le tableau ci-après.",
+    promptImage: "images/15 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "J'ai mis les 1ères lettres pour que cela soit compréhensible, mais tu l'as vu, il y a une histoire de couleurs et de lignes/colonnes. <br>Les lettres sont toutes mélangées, mais sont bien rangées par ligne et colonne. Par exemple, sur la 2e ligne, la 1ère lettre ne va pas forcément dans le 1er mot. <br>Bref, j'espère que je ne t'ai pas trop embrouillée... Bonne chance !",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Le mot-code est le mot dont les lettres sont surlignées en bleu. <br>On cherche une conjonction de coordination.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Deux paquets aujourd'hui : les <strong>98</strong> et <strong>48</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Une fois de plus, un petit jeu tout simple. <br>Mais bon, les règles ayant été écrites avant de commencer à faire les jeux et de jauger leur difficulté, voici la solution : <br> <strong>''Grâce au dictionnaire, la traduction de ce petit texte est facilitée. Je ne vais cependant pas te raconter ma vie et te donner le mot-code du jour : les''</strong>.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 16 ----
+    number: 16,
+    gameType: "Le jeu du smiley - Comme celui du chat mais avec des smileys",
+    prompt: "Aujourd'hui, petite revisite du jeu des chats de mon téléphone sur lequel j'ai passé beaucoup (trop) d'heures. <br>Sauf qu'il faut trouver un mot-code - c'est quand même le but du calendrier. <br>Ci-après, la même grille que dans ton carnet...",
+    promptImage: "images/16 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Pour trouver le mot-code, voici une correspondance entre la grille de ton carnet et des lettres. À chaque endroit où tu vas coller un smiley, une lettre correspond à cette case. <br>Ainsi, tu vas pouvoir recomposer un mot, le mot-code du jour. <br>Et donc, comme dans le jeu du chat, chaque zone ne peut contenir qu'un smiley, chaque smiley ne peut en toucher un autre, et il ne peut y avoir qu'un smiley par ligne et par colonne ",
+    explanationImage: "images/16 - explication.png",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "La seule subtilité, c'est que le mot-code que l'on cherche ne fait que 4 lettres. La grille fait 6*6, donc tu vas trouver 6 lettres, mais c'était trop facile une grille de 4*4... <br>Bref, avec ces 6 lettres tu peux reconstituer tout un tas de mots, donc voici ce que l'on cherche de façon précise : <strong>Une préposition de 4 lettres.</strong>",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Et là tu te dis... ''Il me parle de smileys... Mais j'ai pas de smileys ?''. <br>Et tu as tout à fait raison. C'est pourquoi je te propose d'ouvrir le paquet <strong>85</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Ci-après la grille toute complétée. <br>Il fallait donc trouver les mots ''Bougie, Flocon et Lutins'' en horizontal et ''Cadeau, Étoile et Chalet'' en vertical. <br>Une fois la grille complétée, la conjonction de coordination se révèle d'elle-même : <strong>Et</strong>.",
+    solutionHierImage: "images/16 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 17 ----
+    number: 17,
+    gameType: "Les lettres tombées du scrabble",
+    prompt: "Les cartes postales c'est chouette, mais je me suis dit que peut-être j'allais me renouveler et t'envoyer un message avec des lettres de scrabble collées sur une feuille. <br>Malheureusement, toutes les lettres sont tombées et le message est devenu illisible...",
+    promptImage: "images/17 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Heureusement, j'ai trouvé certaines lettres avant qu'elles ne te parviennent... Et j'ai eu le temps de les remettre en place avant d'envoyer le colis... Pour le reste, elles sont dans le paquet <strong>72</strong>.",
+    explanationImage: "images/17 - explication.png",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Une fois que tu auras décodé le message, tu trouveras le mot-code du jour.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "En plus de ces magnifiques lettres, je t'invite à ouvrir le paquet <strong>89</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Une fois les smileys collés, tu as dû trouver les lettres suivantes : <strong>F P R U D O</strong>. <br>Comme on cherchait une préposition de 4 lettres, le mot-code était : ''<strong>Pour</strong>''.",
+    solutionHierImage: "images/17 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 18 ----
+    number: 18,
+    gameType: "Les dés à tourner",
+    prompt: "J'ai lancé trois fois un dé rempli de lettres et il est tombé sur les lettres ci-après.",
+    promptImage: "images/18 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Pour trouver le mot-code du jour, il faut tourner les dés d'un cran vers le haut pour révéler les lettres qui sont dessous. Comme sur l'image ci-après.",
+    explanationImage: "images/18 - explication.png",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Pour trouver les lettres cachées et donc le mot-code du jour, deux solutions s'offrent à toi : refaire à la main le dé et essayer de trouver les lettres, ou alors, ouvrir le paquet <strong>53</strong>.",
+    noteImage: "",
+
+    showGift: false, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Ajoute ici le texte de la case cadeau.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Une fois les lettres placées, il fallait trouver le texte suivant et le mot <strong>''aux''</strong>.",
+    solutionHierImage: "images/18 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 19 ----
+    number: 19,
+    gameType: "Ana-Code",
+    prompt: "Étrange que ces grilles avec les mots non ? Que vas-tu devoir faire ? <br>Et bien tout simplement : remplir la grille de gauche et trouver le mot-code du jour à droite !",
+    promptImage: "images/19 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Grâce à la grille ci-dessus, tu vas pouvoir retrouver le mot-code ! Pour cela c'est simple : à gauche se trouvent des mots de 7 lettres, à droite, des mots de 8. <br>Une lettre sépare ces mots qui vont par paire. Par contre, j'ai mélangé sans faire exprès les mots de gauche. <br>Il faut donc que tu trouves le mot de 7 lettres correspondant au mot de 8. La lettre qu'on rajoute pour passer de l'un à l'autre est à noter à droite et ça formera un mot. <br>Je te donne un exemple : pour passer de RACISME à GRIMACES, il faut rajouter la lettre G.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Tout à droite, en vertical, se trouve le mot-code du jour !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "On approche de la fin des paquets, mais comme il en reste quand même pas mal, je te propose aujourd'hui d'ouvrir les numéros <strong>97</strong> et <strong>70</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Une fois ces magnifiques dés tournés d'un cran, voici la solution en image.",
+    solutionHierImage: "images/19 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 20 ----
+    number: 20,
+    gameType: "Les photos... (enfin !)",
+    prompt: "Ça y est ! C'est le grand jour ! Tu vas enfin savoir à quoi servent ces photos (au-delà du fait qu'elles soient méga belles) et surtout, à quoi correspondent les mots chelous inscrits à l'arrière de celles-ci !",
+    promptImage: "", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Pour résoudre l'énigme et trouver le mot-code du jour, il faut que tu classes par ordre chronologique chaque photo... Il y en a 33 en tout, compte-les avant de passer à la suite, en ta possession tu dois en avoir 27. <br> Une fois que tu as classé ces 27 photos, tu peux ouvrir le paquet <strong>64</strong> pour trouver les 6 dernières. <br>Une fois toutes ces photos trouvées et classées, la seconde lettre de chaque mot te donnera une phrase formant le mot-code du jour ! <br>Si tu n'arrives pas à te souvenir de la temporalité, pas de stress, juste en dessous, je te remets les lieux et les dates (de façon un peu imprécise) pour que tu t'y retrouves !",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Lieux et dates",
+    note: "Novembre 2024 : Chien 51 <br>Janvier 2025 : Paris <br>Février 2025 : La meeeer <br>Mars 2025 : Bécherelle, Bruxelles <br>Juin 2025 : Amiens <br>Juillet 2025 : La Gacilly <br>Août 2025 : Voiron <br>Octobre 2025 : Villa Cavrois, anniversaires <br>Décembre 2025 : Noël, Bruges <br>Mai 2026 : Zucchini squatte la photo <br>Juillet 2026 : Villeneuve d'ascq <br>Août 2026 : Vitré, Nantes, Fougères, Paris, Dijon, Lille <br>Septembre 2026 : Braderie <3 <br>Octobre 2026 : La meeeer, Rennes <br>Novembre 2026 : Strasbourg",
+    noteImage: "",
+
+    showGift: false, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "Ajoute ici le texte de la case cadeau.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Voici la solution de l'Ana-Code ! <br>Une fois les mots remis par paires, on trouvait les lettres <strong>F-L-A-S-H-E-R</Strong> et donc le mot Flasher bien sûr.",
+    solutionHierImage: "images/20 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 21 ----
+    number: 21,
+    gameType: "La grille fléchée",
+    prompt: "Une fois de plus, tu avais une version incomplète de la grille dans ton carnet, oupsi... <br>Ci-après, la grille complète, avec des lettres.",
+    promptImage: "images/21 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Avec cette grille complète, tu remarques que les lettres sont pointées par zéro, une ou plusieurs flèches. <br>On cherche ici les lettres qui sont pointées par exactement 3 flèches. Toutes ces lettres vont former une phrase et tu pourras ainsi trouver le mot-code du jour.",
+    explanationImage: "",
+
+    showNote: false, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Un petit mot",
+    note: "Écris ici ton petit mot personnel pour le jour 21.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeau du jour",
+    giftText: "La pile de cadeaux devient de moins en moins grosse... <br>Et si on ouvrait le paquet <strong>59</strong> pour la réduire d'autant plus ?",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Avec toutes ces photos, il fallait retrouver l'ordre suivant : clochette, renne, emballage, bonhomme, étoile, écharpe, vœux, édredon, dessert, adoration, bûche, ajout, bonbon, gui, crèche, neige, esprit, atelier, épices, cadeau, pyjama, astre, offrir, famille, nuit, usine, escargot, veillée, épicéa, biscuit, assiette, étrenne et père. <br><br>En mettant toutes les secondes lettres à la suite, on trouvait la phrase suivante :  <br><strong>Le mot-code du jour est pays. Fausse piste</strong>. <br>Le mot était donc pays, et oui, la fausse piste en était réellement une, j'avais trop de photos et je trouvais dommage de ne pas toutes te les partager...",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 22 ----
+    number: 22,
+    gameType: "La cible infernale",
+    prompt: "T'as vu j'ai joué aux fléchettes. <br>Au-delà du fait que j'aie fait une bulle et marqué plein de points, on cherche quand même un mot non ? <br>Voici la cible avec la correspondance lettres/fléchettes.",
+    promptImage: "images/22 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication / solution",
+    explanation: "Ajoute ici l'explication ou la solution du jour 22.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "5 fléchettes, 5 lettres, 1 mot, tu as l'habitude, c'est quand même le 22e jeu !",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "On arrive vers la fin de la fin ! Aujourd'hui, ce sont les paquets <strong>81</strong> et <strong>49</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Voici la grille colorée. En rouge les flèches ''utiles'' qui pointent vers les lettres que l'on cherchait, qui elles sont en vert. <br>Ainsi, on trouvait la phrase suivante : ''<strong>En ce vingt et unième jour, le mot est part</strong>'' et donc le mot-code du jour était ''Part''.",
+    solutionHierImage: "images/22 - solution.png" // colle ici une adresse d'image (ou laisse vide)
+  },
+  { // ---- JOUR 23 ----
+    number: 23,
+    gameType: "Alphaku",
+    prompt: "On arrive vers la fin du mois, de ce carnet et de ces jeux et cette grille ressemble fort à une grille de Sudoku tu trouves pas ? <br>Mais comme je ne fais pas de recyclage, voici une grille d'<strong>Alphaku</strong>.",
+    promptImage: "images/23 - jeu.png", // colle ici une adresse d'image (ou laisse vide)
+
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Explication",
+    explanation: "Ça y ressemble fort et c'est d'ailleurs le même principe que le sudoku : chaque lettre n'apparaît qu'une fois par ligne, par colonne et dans chaque cube de 3*3.",
+    explanationImage: "",
+
+    showNote: true, // false pour masquer complètement ce bloc ce jour-là
+    noteTitle: "Le code du jour",
+    note: "Pour trouver le mot-code, chaque case surlignée en bleu correspond à une lettre et ça forme un mot.",
+    noteImage: "",
+
+    showGift: true, // false pour masquer complètement ce bloc ce jour-là
+    giftTitle: "Cadeaux du jour",
+    giftText: "Pour continuer l'expérience chez toi, n'hésite pas à ouvrir les paquets <strong>77</strong> et <strong>86</strong>.",
+
+    showSolutionHier: true, // false pour masquer complètement ce bloc ce jour-là
+    solutionHierTitle: "Solution du jeu d'hier",
+    solutionHierText: "Je mets la solution, mais juste parce que cette case existe et que je trouve triste le fait de la laisser vide... <br>Une fois la concordance des cibles effectuée, on trouvait <strong>''Jours''</strong>.",
+    solutionHierImage: "" // colle ici une adresse d'image (ou laisse vide)
+  }
+];
+
+/* ---------- Réponses attendues sur la page du jour 24 ----------
+   Pour chaque jour, le mot qui doit être tapé dans la case pour qu'elle
+   se valide (cadre qui s'éclaire + coche ✓).
+   - Les majuscules, les accents et la ponctuation sont ignorés
+     (« Musées », « musees » et « MUSÉES ! » sont acceptés pour le jour 1).
+   - Pour accepter plusieurs écritures, mets-les entre crochets :
+     par exemple 2: ["quatre", "4"],
+   - Si tu laisses "" (vide), la case ne se valide jamais. */
+const ANSWERS = {
+  1: "musées",
+  2: "quatre",
+  3: "locales",
+  4: "de",
+  5: "bas",
+  6: "sa",            // À COMPLÉTER : mot de l'énigme Minecraft
+  7: "bravo",
+  8: "fabuleux",
+  9: "invader",
+  10: "découvrir",
+  11: "on",
+  12: "des",
+  13: "spécialités",
+  14: "les",
+  15: "et",
+  16: "pour",
+  17: "aux",
+  18: "les",            // À COMPLÉTER : mot du jour 18 (dés à tourner)
+  19: "flasher",
+  20: "pays",
+  21: "part",
+  22: "jours",
+  23: "capitale"             // À COMPLÉTER : mot du jour 23 (Alphaku)
+};
+
+const GIFT = {
+  title: "Ton cadeau",
+  message: "Bravo, on part quatre jours aux Pays-Bas pour découvrir les fabuleux musées de sa capitale, les spécialités locales et flasher des invaders !",
+  image: "images/24.png" // colle ici une adresse d'image, ou laisse vide pour garder le cadre pointillé
+};
+
+/* Ordre d'affichage des 24 cases — mélangé une fois pour toutes,
+   comme sur un vrai calendrier (les numéros ne se suivent pas). */
+const DOOR_ORDER = [17,3,21,9,1,14,24,6,19,11,2,23,8,15,4,20,7,12,22,5,18,10,16,13];
+
+/* ========================================================= */
+
+/* ---------- Verrouillage jour par jour ----------
+   La case n s'ouvre le n décembre à 8h00 (heure de l'appareil).
+   Une fois le 24 décembre passé, tout reste ouvert définitivement
+   (le calendrier ne se reverrouille pas l'année suivante).
+
+   ---- MODE TEST ----
+   Pour vérifier le verrouillage sans attendre la vraie date,
+   ajoute ?date=AAAA-MM-JJTHH:MM à la fin de l'adresse du site.
+   Exemple : ...calendrier-avent.html?date=2026-12-08T09:00
+   (simule le 8 décembre 2026 à 9h). Enlève ce bout d'adresse
+   pour repasser en date réelle. */
+function getNow(){
+  const override = new URLSearchParams(location.search).get('date');
+  if(override){
+    const d = new Date(override);
+    if(!isNaN(d)) return d;
+  }
+  return new Date();
+}
+function isTestMode(){
+  return !!new URLSearchParams(location.search).get('date');
+}
+function adventYear(){
+  return getNow().getFullYear();
+}
+function unlockDate(n){
+  return new Date(adventYear(), 11, n, 8, 0, 0);
+}
+function isUnlocked(n){
+  return getNow() >= unlockDate(n);
+}
+function formatUnlockDate(n){
+  return unlockDate(n).toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) + ' à 8h';
+}
+
+const app = document.getElementById('app');
+let openedDays = new Set();
+
+function makeSnow(){
+  const el = document.getElementById('snow');
+  const n = 26;
+  let html = '';
+  for(let i=0;i<n;i++){
+    const left = Math.random()*100;
+    const dur = 8 + Math.random()*10;
+    const delay = Math.random()*10;
+    const size = 3 + Math.random()*4;
+    html += `<span style="left:${left}%;width:${size}px;height:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s;"></span>`;
+  }
+  el.innerHTML = html;
+}
+
+/* ---------- Sauvegarde dans le navigateur ----------
+   Les cases ouvertes (étoiles) et les réponses du jour 24 sont gardées
+   dans le navigateur de l'appareil (localStorage). Elles restent donc
+   d'une visite à l'autre, mais pas d'un appareil à l'autre. Dans Claude,
+   c'est son propre stockage (window.storage) qui est utilisé à la place. */
+const store = {
+  async get(key){
+    try{
+      if(window.storage){ const r = await window.storage.get(key); return r ? r.value : null; }
+      return localStorage.getItem('calendrier-avent:' + key);
+    }catch(e){ return null; }
+  },
+  async set(key, value){
+    try{
+      if(window.storage){ await window.storage.set(key, value, false); }
+      else { localStorage.setItem('calendrier-avent:' + key, value); }
+      return true;
+    }catch(e){ return false; }
+  }
+};
+
+async function loadOpenedDays(){
+  try{
+    const v = await store.get('opened-days');
+    if(v){ openedDays = new Set(JSON.parse(v)); }
+  }catch(e){ /* pas encore de données */ }
+}
+
+async function markOpened(n){
+  openedDays.add(n);
+  await store.set('opened-days', JSON.stringify([...openedDays]));
+}
+
+function pineSVG(seed, size){
+  size = size || 46;
+  const variants = ['dark','light','coral'];
+  const variant = variants[seed % variants.length];
+  const fill = variant === 'dark' ? 'var(--tree-dark)' : variant === 'light' ? 'var(--tree-light)' : 'var(--tree-coral)';
+  const hasStar = seed % 3 === 0;
+  const hasDots = seed % 2 === 0;
+  const wobble = ((seed % 5) - 2) * 0.6;
+
+  const tiers = [
+    {halfW:26, y:34, h:20, bumps:4},
+    {halfW:20, y:20, h:18, bumps:3},
+    {halfW:13, y:8,  h:16, bumps:2}
+  ];
+
+  function tierPath(t){
+    const xLeft = 30 - t.halfW, xRight = 30 + t.halfW;
+    const step = (xRight - xLeft) / t.bumps;
+    let d = `M${xLeft},${t.y}`;
+    for(let i=0;i<t.bumps;i++){
+      const xMid = xLeft + step*(i+0.5);
+      const xEnd = xLeft + step*(i+1);
+      d += ` Q${xMid},${t.y - t.h*0.55} ${xEnd},${t.y}`;
+    }
+    d += ` L${xRight},${t.y + t.h} L${xLeft},${t.y + t.h} Z`;
+    return d;
+  }
+
+  const dotsHTML = hasDots ? `
+    <circle cx="23" cy="45" r="1.7" fill="var(--ivory)"/>
+    <circle cx="37" cy="51" r="1.7" fill="var(--gold-light)"/>
+    <circle cx="30" cy="29" r="1.5" fill="var(--ivory)"/>` : '';
+
+  const starHTML = hasStar ? `<path d="M30,0 L31.4,4 L35.8,4 L32.4,6.7 L33.8,10.8 L30,8.3 L26.2,10.8 L27.6,6.7 L24.2,4 L28.6,4 Z" fill="var(--gold-light)"/>` : '';
+
+  return `<svg viewBox="0 0 60 74" width="${size}" style="transform:rotate(${wobble}deg); overflow:visible; flex-shrink:0;">
+    <rect x="27" y="54" width="6" height="16" rx="1.5" fill="var(--tree-trunk)"/>
+    <line x1="29" y1="56" x2="29" y2="68" stroke="rgba(0,0,0,0.15)" stroke-width="1"/>
+    ${tiers.map(t=>`<path d="${tierPath(t)}" fill="${fill}" stroke="rgba(11,23,18,0.25)" stroke-width="0.8"/>`).join('')}
+    ${dotsHTML}
+    ${starHTML}
+  </svg>`;
+}
+
+function treelineHTML(count){
+  count = count || 11;
+  return `<div class="treeline">${Array.from({length:count},(_,i)=>{
+    const size = 30 + ((i*7)%3)*14;
+    return pineSVG(i, size);
+  }).join('')}</div>`;
+}
+
+function gLight(x, y, r, color){
+  return `<circle cx="${x}" cy="${y}" r="${r*1.1}" fill="${color}" opacity="0.14"/>`;
+}
+
+function gGift(x, y, size, color){
+  const w = size, h = size*0.85;
+  return `
+    <rect x="${x-w/2}" y="${y}" width="${w}" height="${h}" rx="1.6" fill="${color}"/>
+    <rect x="${x-1.3}" y="${y}" width="2.6" height="${h}" fill="var(--gold-light)"/>
+    <rect x="${x-w/2}" y="${y+h*0.32}" width="${w}" height="${h*0.22}" fill="var(--gold-light)"/>
+    <path d="M${x-3.4},${y} Q${x-6},${y-5} ${x-1},${y-4} Z" fill="${color}"/>
+    <path d="M${x+3.4},${y} Q${x+6},${y-5} ${x+1},${y-4} Z" fill="${color}"/>`;
+}
+
+function gBell(x, y, size, color){
+  const r = size/2;
+  return `
+    <path d="M${x-r},${y+r*1.5} Q${x-r*1.05},${y-r*0.3} ${x},${y-r*0.5} Q${x+r*1.05},${y-r*0.3} ${x+r},${y+r*1.5} Z" fill="${color}"/>
+    <circle cx="${x}" cy="${y+r*1.65}" r="${r*0.3}" fill="${color}"/>
+    <circle cx="${x}" cy="${y-r*0.55}" r="${r*0.32}" fill="var(--gold-light)"/>`;
+}
+
+function gStar(x, y, size, color){
+  const r = size/2;
+  return `<path d="M${x},${y-r} L${x+r*0.3},${y-r*0.3} L${x+r},${y} L${x+r*0.3},${y+r*0.3} L${x},${y+r} L${x-r*0.3},${y+r*0.3} L${x-r},${y} L${x-r*0.3},${y-r*0.3} Z" fill="${color}"/>`;
+}
+
+function gTree(x, y, size, color){
+  const w = size;
+  return `
+    <path d="M${x-w*0.5},${y+w*0.62} Q${x-w*0.16},${y+w*0.2} ${x},${y+w*0.62} Q${x+w*0.16},${y+w*0.2} ${x+w*0.5},${y+w*0.62} Z" fill="${color}"/>
+    <path d="M${x-w*0.34},${y+w*0.24} Q${x-w*0.08},${y-w*0.16} ${x},${y+w*0.24} Q${x+w*0.08},${y-w*0.16} ${x+w*0.34},${y+w*0.24} Z" fill="${color}"/>
+    <rect x="${x-1.3}" y="${y+w*0.62}" width="2.6" height="4" fill="var(--tree-trunk)"/>`;
+}
+
+function gSanta(x, y, size){
+  const w = size;
+  return `
+    <circle cx="${x}" cy="${y+w*0.58}" r="${w*0.3}" fill="#E8C29A"/>
+    <path d="M${x-w*0.4},${y+w*0.34} Q${x},${y-w*0.48} ${x+w*0.4},${y+w*0.34} Z" fill="var(--berry)"/>
+    <rect x="${x-w*0.44}" y="${y+w*0.26}" width="${w*0.88}" height="${w*0.15}" rx="${w*0.07}" fill="var(--ivory)"/>
+    <circle cx="${x+w*0.4}" cy="${y-w*0.48}" r="${w*0.13}" fill="var(--ivory)"/>`;
+}
+
+function garlandSVG(){
+  const count = 11;
+  const icons = [gGift, gBell, gTree, gStar, gSanta];
+  const colors = ['var(--berry)', 'var(--gold)', 'var(--tree-dark)', 'var(--tree-light)', 'var(--tree-coral)'];
+  let ornaments = '';
+  let threads = '';
+  for(let i=0;i<count;i++){
+    const x = 45 + i * (910/(count-1));
+    const wy = 14 + 12*Math.sin((i/(count-1))*Math.PI);
+    const drop = 26 + ((i*5)%3)*7;
+    const iconFn = icons[i % icons.length];
+    const color = colors[i % colors.length];
+    const size = 15 + (i % 2)*3;
+    threads += `<line x1="${x}" y1="${wy}" x2="${x}" y2="${wy+drop}" stroke="rgba(243,238,221,0.3)" stroke-width="1"/>`;
+    ornaments += gLight(x, wy+drop+size*0.3, size*0.5, color);
+    ornaments += iconFn(x, wy+drop, size, color);
+  }
+  return `<div class="garland"><svg viewBox="0 0 1000 92" preserveAspectRatio="none">
+    <path d="M0,14 Q125,32 250,14 T500,14 T750,14 T1000,14" fill="none" stroke="#3E5C4E" stroke-width="2"/>
+    ${threads}
+    ${ornaments}
+  </svg></div>`;
+}
+
+function renderHome(){
+  const doorsHTML = DOOR_ORDER.map((n)=>{
+    const isOpened = openedDays.has(n);
+    const isLast = n === 24;
+    const locked = !isUnlocked(n);
+    return `<button class="door ${isLast?'day24':''} ${isOpened?'opened':''} ${locked?'locked':''}"
+      data-day="${n}" data-locked="${locked}"
+      aria-label="${locked ? `Case ${n}, verrouillée jusqu'au ${formatUnlockDate(n)}` : `Ouvrir le jour ${n}`}"
+      title="${locked ? `Disponible le ${formatUnlockDate(n)}` : ''}">
+      <span class="star">★</span>
+      <span class="seal">${n}</span>
+      <span class="padlock">🔒</span>
+    </button>`;
+  }).join('');
+
+  app.innerHTML = `
+    ${garlandSVG()}
+    <header class="site-head">
+      <span class="eyebrow">Un calendrier fait par moi pour toi</span>
+      <h1>Poppy et Lomi fêtent Noël</h1>
+      <div class="sub">24 cases, 24 jeux, un cadeau à la fin</div>
+    </header>
+    <div class="doors">${doorsHTML}</div>
+    <div class="lock-msg" id="lockMsg" aria-live="polite"></div>
+    <div class="progress">${openedDays.size} / 24 cases ouvertes</div>
+    ${treelineHTML(11)}
+    <footer>Fait à la main, avec un peu d'aide (et de neige) 🎄</footer>
+  `;
+
+  const lockMsg = document.getElementById('lockMsg');
+  app.querySelectorAll('.door').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const n = parseInt(btn.dataset.day, 10);
+      if(btn.dataset.locked === 'true'){
+        lockMsg.textContent = `🔒 Cette case s'ouvre le ${formatUnlockDate(n)}`;
+        return;
+      }
+      location.hash = n === 24 ? '#jour-24' : `#jour-${n}`;
+    });
+  });
+}
+
+function renderLockedPage(n){
+  app.innerHTML = `
+    <button class="back-link" id="backBtn">← retour au calendrier</button>
+    <div class="panel" style="text-align:center;">
+      <h3>🔒 Patience...</h3>
+      <p>La case ${n} s'ouvre le <strong>${formatUnlockDate(n)}</strong>. Reviens ce jour-là !</p>
+    </div>
+  `;
+  document.getElementById('backBtn').onclick = ()=> location.hash = '#accueil';
+}
+
+function imgTag(src, alt){
+  if(!src) return '';
+  return `<img class="panel-img" src="${src}" alt="${alt || ''}">`;
+}
+
+function renderDay(n){
+  if(!isUnlocked(n)){ renderLockedPage(n); return; }
+  const d = DAYS[n-1];
+  markOpened(n);
+  const prevDisabled = n <= 1;
+
+  const explanationHTML = d.showExplanation === false ? '' : `
+    <div class="panel">
+      <h3>✎ ${d.explanationTitle || 'Explication / solution'}</h3>
+      <p class="placeholder">${d.explanation}</p>
+      ${imgTag(d.explanationImage, d.explanationTitle)}
+    </div>`;
+
+  const noteHTML = d.showNote === false ? '' : `
+    <div class="panel note-panel">
+      <h3>💌 ${d.noteTitle || 'Un petit mot'}</h3>
+      <p>${d.note}</p>
+      ${imgTag(d.noteImage, d.noteTitle)}
+    </div>`;
+
+  const giftHTML = d.showGift === false ? '' : `
+    <div class="panel">
+      <h3>🎁 ${d.giftTitle || 'Cadeau du jour'}</h3>
+      <p>${d.giftText}</p>
+    </div>`;
+
+  const extraSolutionHTML = (!d.extraSolutionText || d.showExtraSolution === false) ? '' : `
+    <div class="panel">
+      <details class="explanation">
+        <summary>${d.extraSolutionTitle || "Solution"}</summary>
+        <p class="placeholder">${d.extraSolutionText}</p>
+        ${imgTag(d.extraSolutionImage, d.extraSolutionTitle)}
+      </details>
+    </div>`;
+
+  const solutionHierHTML = d.showSolutionHier === false ? '' : `
+    <div class="panel">
+      <details class="explanation">
+        <summary>${d.solutionHierTitle || "Solution d'hier"}</summary>
+        <p class="placeholder">${d.solutionHierText}</p>
+        ${imgTag(d.solutionHierImage, d.solutionHierTitle)}
+      </details>
+    </div>`;
+
+  app.innerHTML = `
+    <button class="back-link" id="backBtn">← retour au calendrier</button>
+    <div class="day-head">
+      <div class="day-num">${n}</div>
+      <div>
+        <span class="date-tag">${n} décembre</span>
+        <h2>Jour ${n}</h2>
+      </div>
+      <div class="tree-corner">${pineSVG(n, 34)}</div>
+    </div>
+
+    ${extraSolutionHTML}
+
+    ${solutionHierHTML}
+
+    <div class="panel">
+      <h3>🎲 ${d.gameType}</h3>
+      <p class="placeholder">${d.prompt}</p>
+      ${imgTag(d.promptImage, d.gameType)}
+    </div>
+
+    ${explanationHTML}
+
+    ${noteHTML}
+
+    ${giftHTML}
+
+    <div class="nav-buttons">
+      ${prevDisabled ? '<span></span>' : `<button id="prevBtn">← jour ${n-1}</button>`}
+      <button id="nextBtn">jour ${n+1 > 23 ? '24' : n+1} →</button>
+    </div>
+  `;
+
+  document.getElementById('backBtn').onclick = ()=> location.hash = '#accueil';
+  if(!prevDisabled){
+    document.getElementById('prevBtn').onclick = ()=> location.hash = `#jour-${n-1}`;
+  }
+  document.getElementById('nextBtn').onclick = ()=>{
+    location.hash = (n+1) > 23 ? '#jour-24' : `#jour-${n+1}`;
+  };
+}
+
+/* Met un mot sous une forme comparable : minuscules, sans accents,
+   sans espaces ni ponctuation. */
+function normaliseReponse(s){
+  return (s || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+    .replace(/[^a-z0-9]/g, '');
+}
+
+/* Vérifie la case du jour n et allume (ou éteint) son cadre. */
+function checkAnswer(n, ta){
+  const expected = ANSWERS[n];
+  const accepted = Array.isArray(expected) ? expected : [expected];
+  const typed = normaliseReponse(ta.value);
+  const ok = typed !== '' && accepted.some(a => a && normaliseReponse(a) === typed);
+  ta.closest('.answer-field').classList.toggle('valid', ok);
+  updateGift();
+}
+
+/* Le cadeau ne s'ouvre que si les 23 cases sont validées. */
+function updateGift(){
+  const box = document.getElementById('giftBox');
+  if(!box) return;
+  const total = 23;
+  const ok = document.querySelectorAll('.answer-field.valid').length;
+  const open = ok === total;
+  box.classList.toggle('locked', !open);
+  box.setAttribute('aria-disabled', String(!open));
+  box.tabIndex = open ? 0 : -1;
+  if(!open){ document.getElementById('giftReveal').classList.remove('show'); }
+  const hint = document.getElementById('giftHint');
+  if(hint){ hint.textContent = open ? "Les 23 mots sont justes : ouvre ton cadeau !" : `${ok} / 23 mots validés`; }
+}
+
+async function renderDay24(){
+  if(!isUnlocked(24)){ renderLockedPage(24); return; }
+  markOpened(24);
+  const fieldsHTML = Array.from({length:23}, (_,i)=>{
+    const n = i+1;
+    return `<div class="answer-field">
+      <label><span>Jour ${n}<span class="valid-mark" aria-hidden="true">✓</span></span> <span class="saved-tag" id="saved-${n}">enregistré ✓</span></label>
+      <textarea id="answer-${n}" placeholder="ta réponse..." rows="2"></textarea>
+    </div>`;
+  }).join('');
+
+  app.innerHTML = `
+    <button class="back-link" id="backBtn">← retour au calendrier</button>
+    <div class="day24-head">
+      <div class="day-num">24</div>
+      <h2>Le grand jour</h2>
+      <div class="sub">note ici tes 23 réponses, puis ouvre ton cadeau</div>
+    </div>
+
+    <div class="panel">
+      <h3>📝 Tes réponses</h3>
+      <div class="answers-grid">${fieldsHTML}</div>
+    </div>
+
+    <div class="gift-zone">
+      <h3>🎁 ${GIFT.title}</h3>
+      <div class="gift-box locked" id="giftBox" role="button" tabindex="-1" aria-disabled="true" aria-label="Ouvrir le cadeau">
+        <svg viewBox="0 0 150 120" width="100%" height="100%">
+          <rect x="15" y="45" width="120" height="65" rx="6" fill="#A93A4A"/>
+          <rect x="15" y="45" width="120" height="18" fill="#8E2E3C"/>
+          <rect x="68" y="45" width="14" height="65" fill="#D9A441"/>
+          <rect x="15" y="45" width="120" height="14" fill="#D9A441" opacity="0.85"/>
+          <path d="M60,45 C40,10 90,10 75,45 M90,45 C110,10 60,10 75,45" fill="none" stroke="#D9A441" stroke-width="7"/>
+        </svg>
+      </div>
+      <p class="gift-hint" id="giftHint" aria-live="polite"></p>
+      <div class="gift-reveal" id="giftReveal">
+        ${GIFT.image ? `<img class="img-slot gift-photo" src="${GIFT.image}" alt="${GIFT.title}">` : `<div class="img-slot">emplacement pour une photo</div>`}
+        <p>${GIFT.message}</p>
+      </div>
+    </div>
+
+    <footer>joyeux Noël 🎄</footer>
+  `;
+
+  document.getElementById('backBtn').onclick = ()=> location.hash = '#accueil';
+
+  const giftBox = document.getElementById('giftBox');
+  const giftReveal = document.getElementById('giftReveal');
+  const openGift = ()=>{
+    if(giftBox.classList.contains('locked')) return; // tant que les 23 mots ne sont pas justes
+    giftReveal.classList.toggle('show');
+  };
+  giftBox.addEventListener('click', openGift);
+  giftBox.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') openGift(); });
+
+  // load & wire up saved answers
+  for(let n=1;n<=23;n++){
+    const ta = document.getElementById(`answer-${n}`);
+    const tag = document.getElementById(`saved-${n}`);
+    try{
+      const saved = await store.get(`reponse-jour-${n}`);
+      if(saved){ ta.value = saved; }
+    }catch(e){ /* rien d'enregistré encore */ }
+    checkAnswer(n, ta);
+
+    let timeout;
+    ta.addEventListener('input', ()=>{
+      checkAnswer(n, ta);
+      tag.classList.remove('show');
+      clearTimeout(timeout);
+      timeout = setTimeout(async ()=>{
+        const done = await store.set(`reponse-jour-${n}`, ta.value);
+        if(done) tag.classList.add('show');
+      }, 500);
+    });
+  }
+}
+
+function route(){
+  const hash = location.hash || '#accueil';
+  window.scrollTo(0,0);
+  if(hash === '#accueil' || hash === ''){
+    renderHome();
+  } else if(hash === '#jour-24'){
+    renderDay24();
+  } else if(/^#jour-\d+$/.test(hash)){
+    const n = parseInt(hash.replace('#jour-',''), 10);
+    if(n>=1 && n<=23){ renderDay(n); }
+    else { renderHome(); }
+  } else {
+    renderHome();
+  }
+}
+
+window.addEventListener('hashchange', route);
+
+function showTestBanner(){
+  if(!isTestMode()) return;
+  document.body.classList.add('test-mode');
+  const banner = document.createElement('div');
+  banner.className = 'test-banner';
+  const d = getNow();
+  const formatted = d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }) +
+    ' à ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+  banner.innerHTML = `🧪 Mode test — date simulée : ${formatted} <button id="exitTestMode">date réelle</button>`;
+  document.body.prepend(banner);
+  document.getElementById('exitTestMode').onclick = ()=>{
+    const url = new URL(location.href);
+    url.searchParams.delete('date');
+    location.href = url.toString();
+  };
+}
+
+(async function init(){
+  makeSnow();
+  showTestBanner();
+  await loadOpenedDays();
+  route();
+})();
+</script>
+</body>
+</html>
