@@ -997,39 +997,147 @@ const DOOR_ORDER = [17,3,21,9,1,14,24,6,19,11,2,23,8,15,4,20,7,12,22,5,18,10,16,
 /* ========================================================= */
 
 /* ---------- Verrouillage jour par jour ----------
-   La case n s'ouvre le n décembre à 8h00 (heure de l'appareil).
-   Une fois le 24 décembre passé, tout reste ouvert définitivement
-   (le calendrier ne se reverrouille pas l'année suivante).
-
-   ---- MODE TEST ----
+   La case n s'ouvre le n décembre à 8h00, HEURE DE PARIS (France métropolitaine).
+   La date et l'heure sont vérifiées EN LIGNE au lancement du site : l'horloge
+   de l'appareil n'est jamais utilisée (changer l'heure de l'ordinateur ou du
+   téléphone ne sert donc à rien). Une fois le 24 décembre passé, tout reste
+   ouvert définitivement (le calendrier ne se reverrouille pas ensuite).
+ 
+   ---- RÉGLAGES ---- */
+const ANNEE_CALENDRIER = 2026;   // année du calendrier (à changer si tu le réutilises)
+const TEST_MODE_ACTIVE = true;   // METS false AVANT DE PUBLIER (sinon ?date=... permet de tricher)
+const AUTORISER_HORLOGE_APPAREIL_SI_HORS_LIGNE = false;
+/* false = sans Internet, le calendrier ne s'ouvre pas (anti-triche maximal).
+   true  = sans Internet, il se rabat sur l'horloge de l'appareil (moins strict). */
+ 
+/* ---- MODE TEST ----
    Pour vérifier le verrouillage sans attendre la vraie date,
    ajoute ?date=AAAA-MM-JJTHH:MM à la fin de l'adresse du site.
-   Exemple : ...calendrier-avent.html?date=2026-12-08T09:00
-   (simule le 8 décembre 2026 à 9h). Enlève ce bout d'adresse
-   pour repasser en date réelle. */
-function getNow(){
-  const override = new URLSearchParams(location.search).get('date');
-  if(override){
-    const d = new Date(override);
-    if(!isNaN(d)) return d;
+   Exemple : ...index.html?date=2026-12-08T09:00
+   (simule le 8 décembre 2026 à 9h, heure de Paris). Enlève ce bout d'adresse
+   pour repasser en date réelle. Aucun accès Internet n'est nécessaire en mode test. */
+ 
+const FUSEAU = 'Europe/Paris';
+ 
+/* Décalage (en ms) entre l'heure de Paris et UTC à un instant donné
+   (+1 h l'hiver, +2 h l'été : géré automatiquement). */
+function decalageParisMs(instant){
+  const p = {};
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: FUSEAU, hourCycle: 'h23',
+    year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', second:'2-digit'
+  }).formatToParts(instant).forEach(x => { p[x.type] = x.value; });
+  const commeUTC = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  return commeUTC - Math.floor(instant / 1000) * 1000;
+}
+/* Convertit « jj/mm/aaaa hh:mm à Paris » en vrai instant (objet Date). */
+function parisVersDate(y, mo, d, h, mi){
+  const naif = Date.UTC(y, mo - 1, d, h, mi, 0);
+  let t = naif - decalageParisMs(naif);
+  t = naif - decalageParisMs(t);
+  return new Date(t);
+}
+ 
+/* ---- Heure vérifiée en ligne ----
+   On interroge plusieurs sources en même temps ; la première qui répond gagne :
+   1) le serveur qui héberge le site (en-tête « Date » de sa réponse),
+   2) worldtimeapi.org, 3) Cloudflare.
+   Ensuite l'heure avance toute seule grâce à une horloge interne du navigateur
+   que l'utilisateur ne peut pas modifier en changeant l'heure de son appareil. */
+let horloge = null;   // { base: heure réelle en ms, perf: performance.now() à cet instant }
+const HEURE_MINI_PLAUSIBLE = Date.UTC(2025, 0, 1);
+ 
+function fetchAvecDelai(url, options){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 6000);
+  return fetch(url, Object.assign({ cache: 'no-store' }, options, { signal: ctrl.signal }))
+    .finally(() => clearTimeout(t));
+}
+async function heureDepuisLeSite(){
+  const u = new URL(location.href);
+  if(u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('pas de serveur');
+  u.hash = '';
+  u.searchParams.set('_h', Math.random().toString(36).slice(2));
+  const r = await fetchAvecDelai(u.toString(), { method: 'HEAD' });
+  const entete = r.headers.get('Date');
+  if(!entete) throw new Error('pas d\'en-tête Date');
+  let t = Date.parse(entete);
+  const age = parseInt(r.headers.get('Age') || '0', 10);
+  if(age > 0) t += age * 1000;   // réponse venant d'un cache : on rajoute son âge
+  return t;
+}
+async function heureDepuisWorldTimeApi(){
+  const r = await fetchAvecDelai('https://worldtimeapi.org/api/timezone/Europe/Paris');
+  const j = await r.json();
+  if(typeof j.unixtime !== 'number') throw new Error('réponse inattendue');
+  return j.unixtime * 1000;
+}
+async function heureDepuisCloudflare(){
+  const r = await fetchAvecDelai('https://www.cloudflare.com/cdn-cgi/trace');
+  const m = (await r.text()).match(/^ts=(\d+(?:\.\d+)?)/m);
+  if(!m) throw new Error('réponse inattendue');
+  return parseFloat(m[1]) * 1000;
+}
+ 
+/* Synchronise l'horloge si la dernière vérification date de plus de ageMaxMs.
+   Renvoie true si on dispose d'une heure vérifiée en ligne. */
+async function synchroniserHorloge(ageMaxMs = 120000){
+  if(horloge && (performance.now() - horloge.perf) < ageMaxMs) return true;
+  try{
+    const sources = [heureDepuisLeSite, heureDepuisWorldTimeApi, heureDepuisCloudflare];
+    const t = await Promise.any(sources.map(f => f().then(v => {
+      if(!(v > HEURE_MINI_PLAUSIBLE)) throw new Error('heure invraisemblable');
+      return v;
+    })));
+    horloge = { base: t, perf: performance.now() };
+    return true;
+  }catch(e){
+    return !!horloge;   // une vérification plus ancienne reste valable
   }
-  return new Date();
+}
+/* Au retour sur l'onglet (ex. après une mise en veille), on revérifie discrètement. */
+document.addEventListener('visibilitychange', () => {
+  if(!document.hidden && !isTestMode()) synchroniserHorloge(30000);
+});
+ 
+/* ---- Date utilisée par le site ---- */
+function lireDateTest(){
+  if(!TEST_MODE_ACTIVE) return null;
+  const v = new URLSearchParams(location.search).get('date');
+  if(!v) return null;
+  if(/(Z|[+-]\d{2}:?\d{2})$/i.test(v)){            // date avec fuseau explicite
+    const d = new Date(v);
+    return isNaN(d) ? null : d;
+  }
+  const m = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if(!m) return null;
+  return parisVersDate(+m[1], +m[2], +m[3], +(m[4] || 0), +(m[5] || 0));
+}
+function getNow(){
+  const test = lireDateTest();
+  if(test) return test;
+  if(horloge) return new Date(horloge.base + (performance.now() - horloge.perf));
+  if(AUTORISER_HORLOGE_APPAREIL_SI_HORS_LIGNE) return new Date();
+  return null;   // heure non vérifiée : rien ne s'ouvre
+}
+function heureVerifiee(){
+  return getNow() !== null;
 }
 function isTestMode(){
-  return !!new URLSearchParams(location.search).get('date');
-}
-function adventYear(){
-  return getNow().getFullYear();
+  return !!lireDateTest();
 }
 function unlockDate(n){
-  return new Date(adventYear(), 11, n, 8, 0, 0);
+  return parisVersDate(ANNEE_CALENDRIER, 12, n, 8, 0);
 }
 function isUnlocked(n){
-  return getNow() >= unlockDate(n);
+  const now = getNow();
+  return !!now && now >= unlockDate(n);
 }
 function formatUnlockDate(n){
-  return unlockDate(n).toLocaleDateString('fr-FR', { day:'numeric', month:'long' }) + ' à 8h';
+  return unlockDate(n).toLocaleDateString('fr-FR', { day:'numeric', month:'long', timeZone: FUSEAU }) + ' à 8h';
 }
+
 
 const app = document.getElementById('app');
 let openedDays = new Set();
@@ -1459,8 +1567,26 @@ async function renderDay24(){
   }
 }
 
-function route(){
+function renderHorsLigne(){
+  app.innerHTML = `
+    <div class="panel" style="text-align:center;margin-top:60px;">
+      <h3>📡 Petite vérification...</h3>
+      <p>Pour ouvrir les cases, le calendrier doit vérifier la date sur Internet, et il n'y arrive pas pour le moment.<br>Vérifie ta connexion, puis réessaie.</p>
+      <button class="back-link" id="retryTime">↻ Réessayer</button>
+    </div>
+  `;
+  document.getElementById('retryTime').onclick = async (e)=>{
+    e.target.disabled = true;
+    await synchroniserHorloge(0);
+    route();
+  };
+}
+ 
+async function route(){
+  if(!isTestMode()) await synchroniserHorloge();
+  if(!heureVerifiee()){ renderHorsLigne(); return; }
   const hash = location.hash || '#accueil';
+
   window.scrollTo(0,0);
   if(hash === '#accueil' || hash === ''){
     renderHome();
@@ -1483,8 +1609,8 @@ function showTestBanner(){
   const banner = document.createElement('div');
   banner.className = 'test-banner';
   const d = getNow();
-  const formatted = d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }) +
-    ' à ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
+    const formatted = d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric', timeZone: FUSEAU }) +
+    ' à ' + d.toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit', timeZone: FUSEAU });
   banner.innerHTML = `🧪 Mode test — date simulée : ${formatted} <button id="exitTestMode">date réelle</button>`;
   document.body.prepend(banner);
   document.getElementById('exitTestMode').onclick = ()=>{
@@ -1495,8 +1621,9 @@ function showTestBanner(){
 }
 
 (async function init(){
-  makeSnow();
+    makeSnow();
   showTestBanner();
+  app.innerHTML = '<p style="text-align:center;color:var(--frost);margin-top:80px;">Un instant…</p>';
   await loadOpenedDays();
   route();
 })();
