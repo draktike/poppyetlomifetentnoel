@@ -495,17 +495,17 @@ const DAYS = [
   { // ---- JOUR 6 ----
     number: 6,
     gameType: "Minecraft",
-    prompt: "Tu auras forcément reconnu les petits cubes ! Et oui, il va falloir que tu réinstalles ton ancien nouveau jeu préféré. J'ai, bien évidemment, nommé <strong>Minecraft</strong>. Comme c'est de nouveau l'hiver, je me suis dit que c'était le bon moment pour relancer le serveur ! <br>Et justement, je crois qu'il a neigé sur le monde de Poppy et Lomi et que c'est l'heure de visiter le village du Père Noël ? ? <br>Je voulais juste te donner l'IP, mais il faut télécharger un petit logiciel et installer un petit mod, bref, appellons-nous !",
+    prompt: "Tu auras forcément reconnu les petits cubes ! Et oui, il va falloir que tu réinstalles ton ancien nouveau jeu préféré. J'ai, bien évidemment, nommé <strong>Minecraft</strong>. Comme c'est de nouveau l'hiver, je me suis dit que c'était le bon moment pour relancer le serveur ! <br>Et justement, je crois qu'il a neigé sur le monde de Poppy et Lomi et que c'est l'heure de visiter le village du Père Noël ? ? <br>Je voulais juste te donner l'IP, mais il faut télécharger un petit logiciel et installer un petit mod, bref rien de bien compliqué.",
     promptImage: "", // colle ici une adresse d'image (ou laisse vide)
 
-    showExplanation: false, // false pour masquer complètement ce bloc ce jour-là
-    explanationTitle: "Explication / solution",
-    explanation: "Ajoute ici l'explication ou la solution du jour 6.",
+    showExplanation: true, // false pour masquer complètement ce bloc ce jour-là
+    explanationTitle: "Comment faire ?",
+    explanation: "Bon, je vais détailler les étapes ici, mais si c'est trop relou/trop compliqué, c'est possible de laisser tomber et je te montrerai sur mon PC portable quand je serai à Strasbourg. <br>Tout d'abord, il faut télécharger le logiciel CurseForge (<a href=\"https://www.curseforge.com/download/app\" target=\"_blank\" rel=\"noopener\">ici</a>). <br>Ensuite, le logiciel te propose de choisir un jeu, Minecraft donc. <br>Dans My modpacks, tu cliques sur <<create>>, puis tu le nommes, tu mets 26.3 sur la version Minecraft, tu cliques sur <<fabric>> puis tu selectionne <<fabric-0.20.1>>. <br>Quand tu cliques sur l'image de ton modpack, tu vas voir que y'a déjà 1 mod qui s'appelle Fabric API. On va en rajouter un autre : Macaw's Holidays 1.1.3. Pour ça, il faut cliquer sur <<+Add Content>>, puis tu colle le nom du mod, puis sur <<install>>. <br>Là, tu reviens en arrière puis tu cliques sur <<Play>>. Le launcher de Minecraft va se lancer, tu cliques sur jouer puis ensuite, tu peux te connecter au serveur à cette adresse : poppyetlomi.nitro.games. <br>Et enfin, Rdv sous le sapin, sur la terrasse de la maison, à tout de suite !",
     explanationImage: "",
 
     showNote: true, // false pour masquer complètement ce bloc ce jour-là
     noteTitle: "Le code du jour",
-    note: "Tu trouveras sur le serveur toutes les infos pour trouver le mot-code du jour. <br>La solution, au cas où, te sera donnée le 10 décembre !",
+    note: "Tu trouveras sur le serveur toutes les infos pour trouver le mot-code du jour. <br>La solution, au cas où, te sera donnée en vrai, quand je serai là !",
     noteImage: "",
 
     showGift: true, // false pour masquer complètement ce bloc ce jour-là
@@ -1005,7 +1005,7 @@ const DOOR_ORDER = [17,3,21,9,1,14,24,6,19,11,2,23,8,15,4,20,7,12,22,5,18,10,16,
  
    ---- RÉGLAGES ---- */
 const ANNEE_CALENDRIER = 2026;   // année du calendrier (à changer si tu le réutilises)
-const TEST_MODE_ACTIVE = false;   // METS false AVANT DE PUBLIER (sinon ?date=... permet de tricher)
+const TEST_MODE_ACTIVE = true;   // METS false AVANT DE PUBLIER (sinon ?date=... permet de tricher)
 const AUTORISER_HORLOGE_APPAREIL_SI_HORS_LIGNE = false;
 /* false = sans Internet, le calendrier ne s'ouvre pas (anti-triche maximal).
    true  = sans Internet, il se rabat sur l'horloge de l'appareil (moins strict). */
